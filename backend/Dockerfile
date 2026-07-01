@@ -6,7 +6,9 @@ COPY package*.json ./
 RUN npm install
 
 COPY . .
+RUN chown -R node:node /app
 
 EXPOSE 3001
 
+USER node
 CMD ["npm", "run", "dev"]
